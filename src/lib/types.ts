@@ -158,18 +158,6 @@ export const reviewSchema = z.object({
   items: z.record(z.string(), z.object({ scores: z.record(z.string(), z.number().min(1).max(10)), observation: t(1000) })),
 });
 
-export const registerSchema = z.object({
-  name: z.string().trim().min(2, "Escribe tu nombre").max(120),
-  email: z.string().trim().toLowerCase().pipe(z.email("Correo no válido").max(200)),
-  password: z.string().min(10, "La contraseña debe tener al menos 10 caracteres").max(72),
-  code: z.string().trim().min(1, "Escribe el código de invitación").max(200),
-});
-
-export const loginSchema = z.object({
-  email: z.string().trim().toLowerCase().pipe(z.email("Correo no válido")),
-  password: z.string().min(1, "Escribe tu contraseña").max(72),
-});
-
 export type Config = z.infer<typeof configSchema>;
 export type Variable = z.infer<typeof variableSchema>;
 export type Scale = z.infer<typeof scaleSchema>;

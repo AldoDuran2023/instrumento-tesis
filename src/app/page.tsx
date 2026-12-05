@@ -1,6 +1,5 @@
 import { redirect } from "next/navigation";
-import { getSession } from "@/lib/server/session";
 
-export default async function Home() {
-  redirect((await getSession()) ? "/panel" : "/login");
+export default function Home() {
+  redirect("/panel");
 }
